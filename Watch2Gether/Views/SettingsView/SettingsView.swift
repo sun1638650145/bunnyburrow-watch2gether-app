@@ -90,6 +90,7 @@ struct SettingsView: View {
                 })
             })
         })
+        .hideKeyboard()
         .navigationTitle("Settings")
     }
 }
