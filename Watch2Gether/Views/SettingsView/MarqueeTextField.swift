@@ -26,8 +26,8 @@ struct MarqueeTextField: View {
     /// 滚动动画持续的时间(秒).
     private let duration: Double
 
-    /// 输入文本值更改时调用的闭包.
-    private let onTextChange: (String) -> Void
+    /// 输入文本值提交时调用的闭包.
+    private let onTextSubmit: (String) -> Void
 
     /// 文本的对齐方式.
     private var textAlignment: TextAlignment {
@@ -46,13 +46,13 @@ struct MarqueeTextField: View {
         duration: Double = 5.0,
         alignment: Alignment = .center,
         color: Color = .secondary,
-        onTextChange: @escaping (String) -> Void = { _ in }
+        onTextSubmit: @escaping (String) -> Void = { _ in }
     ) {
         self._text = text
         self.duration = duration
         self.alignment = alignment
         self.color = color
-        self.onTextChange = onTextChange
+        self.onTextSubmit = onTextSubmit
     }
 
     var body: some View {
@@ -63,6 +63,7 @@ struct MarqueeTextField: View {
                     .foregroundStyle(color)
                     .multilineTextAlignment(textAlignment)
                     .onSubmit({
+                        onTextSubmit(text)
                         isEditing = false
                     })
                     .textInputAutocapitalization(.never)
@@ -73,9 +74,6 @@ struct MarqueeTextField: View {
                     })
             }
         }
-        .onChange(of: text, {
-            onTextChange(text)
-        })
     }
 }
 
