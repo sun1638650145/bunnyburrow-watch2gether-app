@@ -19,6 +19,17 @@ struct SettingsView: View {
     /// 用户的昵称.
     @AppStorage("Account.name") private var name: String = ""
 
+    /// 用户的昵称草稿.
+    @State private var nameDraft: String?
+
+    /// 用户的昵称绑定: 编辑时使用用户的昵称草稿, 未编辑时显示用户的昵称.
+    private var nameBinding: Binding<String> {
+        Binding<String>(
+            get: { nameDraft ?? name },
+            set: { nameDraft = $0 }
+        )
+    }
+
     var body: some View {
         List(content: {
             Section(content: {
@@ -55,8 +66,16 @@ struct SettingsView: View {
 
                     Spacer()
 
-                    MarqueeTextField(text: $name, duration: 12.5, alignment: .trailing, onTextChange: { name in
+                    MarqueeTextField(text: nameBinding, duration: 12.5, alignment: .trailing, onTextSubmit: { name in
+                        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                            /// 空昵称不覆盖当前用户昵称, 并丢弃草稿.
+                            nameDraft = nil
+                            return
+                        }
+
                         user.updateName(name)
+                        self.name = name
+                        nameDraft = nil
                     })
                     .frame(width: 125)
                 })
