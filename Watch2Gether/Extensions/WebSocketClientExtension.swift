@@ -10,6 +10,22 @@
 import SwiftyJSON
 
 extension WebSocketClient {
+    /// 发送个人信息的更新.
+    ///
+    /// - Parameters:
+    ///   - key: 需要更新的键名.
+    ///   - value: 更新后的值.
+    func sendPersonalInformationUpdate(key: String, value: String) {
+        self.broadcast([
+            "action": "user",
+            "user": [
+                "clientID": self.user!.clientID,
+                key: value
+            ],
+            "version": self.version.description
+        ])
+    }
+
     /// 发送播放器状态同步命令.
     ///
     /// - Parameters:
@@ -21,7 +37,8 @@ extension WebSocketClient {
             "user": [
                 /// 只发送客户端ID以减小网络开销.
                 "clientID": self.user!.clientID
-            ]
+            ],
+            "version": self.version.description
         ])
     }
 
@@ -36,7 +53,8 @@ extension WebSocketClient {
             "user": [
                 /// 只发送客户端ID以减小网络开销.
                 "clientID": self.user!.clientID
-            ]
+            ],
+            "version": self.version.description
         ])
     }
 

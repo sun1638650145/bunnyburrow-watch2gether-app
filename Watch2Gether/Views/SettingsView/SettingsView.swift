@@ -12,6 +12,7 @@ import SwiftUI
 /// `SettingsView`是设置视图.
 struct SettingsView: View {
     @Environment(User.self) var user
+    @Environment(WebSocketClient.self) var webSocketClient
 
     /// 用户的头像的Base-64.
     @AppStorage("Account.avatar") private var avatar: String?
@@ -53,6 +54,7 @@ struct SettingsView: View {
                         .buttonStyle(PlainButtonStyle())
                         .onChange(of: avatar, {
                             user.updateAvatar(avatar)
+                            webSocketClient.sendPersonalInformationUpdate(key: "avatar", value: avatar ?? "")
                         })
 
                     Spacer()
@@ -74,6 +76,8 @@ struct SettingsView: View {
                         }
 
                         user.updateName(name)
+                        webSocketClient.sendPersonalInformationUpdate(key: "name", value: name)
+
                         self.name = name
                         nameDraft = nil
                     })
@@ -97,7 +101,9 @@ struct SettingsView: View {
 
 #Preview {
     let user = User()
+    let webSocketClient = WebSocketClient()
 
     SettingsView()
         .environment(user)
+        .environment(webSocketClient)
 }

@@ -17,6 +17,9 @@ import SwiftyJSON
 /// WebSocket客户端.
 @Observable
 class WebSocketClient {
+    /// WebSocket数据格式版本.
+    let version = Version(major: 1, minor: 2, patch: 0)
+
     /// 用户信息.
     var user: User?
 
@@ -43,9 +46,6 @@ class WebSocketClient {
 
     /// WebSocket服务地址.
     private var url: String?
-
-    /// WebSocket数据格式版本.
-    private var version = Version(major: 1, minor: 1, patch: 0)
 
     init(createSocket: @escaping (URL) -> WebSocketTask = { url in
         return URLSession(configuration: .default).webSocketTask(with: url)
