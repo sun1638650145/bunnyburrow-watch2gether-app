@@ -25,6 +25,21 @@ extension WebSocketClient {
         ])
     }
 
+    /// 发送聊天消息.
+    ///
+    /// - Parameters:
+    ///   - message: 聊天消息.
+    func sendMessage(message: String) {
+        self.broadcast([
+            "action": "chat",
+            "message": message,
+            "user": [
+                /// 只发送客户端ID以减小网络开销.
+                "clientID": self.user!.clientID
+            ]
+        ])
+    }
+
     /// 配置WebSocket连接.
     ///
     /// - Parameters:

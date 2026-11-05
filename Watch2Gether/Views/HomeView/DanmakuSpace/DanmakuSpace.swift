@@ -112,14 +112,7 @@ struct DanmakuSpace: View {
             return
         }
 
-        webSocketClient.broadcast([
-            "action": "chat",
-            "message": trimmedMessage,
-            "user": [
-                /// 只发送客户端ID以减小网络开销.
-                "clientID": user.clientID
-            ]
-        ])
+        webSocketClient.sendMessage(message: trimmedMessage)
 
         /// 存储发送的聊天消息.
         messageStoreViewModel.addMessage(message: Message(content: trimmedMessage, clientID: user.clientID))
