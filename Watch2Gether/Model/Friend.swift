@@ -10,10 +10,10 @@
 /// 好友信息.
 class Friend {
     /// 头像的Base-64.
-    let avatar: String?
+    var avatar: String?
 
     /// 昵称.
-    let name: String
+    var name: String
 
     /// 在线状态.
     var onlineStatus: Bool
@@ -22,6 +22,16 @@ class Friend {
         self.avatar = avatar
         self.name = name
         self.onlineStatus = onlineStatus
+    }
+
+    /// 更新好友信息.
+    ///
+    /// - Parameters:
+    ///   - newAvatar: 新的头像的Base-64.
+    ///   - newName: 新的昵称.
+    func update(_ newAvatar: String?, _ newName: String) {
+        self.avatar = newAvatar
+        self.name = newName
     }
 
     /// 更新在线状态.
