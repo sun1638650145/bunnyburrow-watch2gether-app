@@ -39,7 +39,7 @@ struct WebSocketClientTests {
                 "user": [
                     "clientID": 2023
                 ],
-                "version": "1.1"
+                "version": "1.2.0"
             ]
         ])
         let message = URLSessionWebSocketTask.Message.string(json.rawString()!)
@@ -72,7 +72,7 @@ struct WebSocketClientTests {
             #expect(json["data"]["action"] == "connect")
             #expect(json["data"]["status"] == "login")
             #expect(json["data"]["user"]["clientID"].uIntValue == user.clientID)
-            #expect(json["data"]["version"] == "1.1.0")
+            #expect(json["data"]["version"].stringValue == webSocketClient.version.description)
         default:
             #expect(Bool(false), "WebSocket消息应为字符串类型.")
         }
@@ -107,7 +107,7 @@ struct WebSocketClientTests {
                     "clientID": 2024,
                     "name": "B"
                 ],
-                "version": "1.1"
+                "version": "1.2.0"
             ]
         ])
         let message = URLSessionWebSocketTask.Message.string(json.rawString()!)
@@ -150,7 +150,7 @@ struct WebSocketClientTests {
                 "user": [
                     "clientID": 2023
                 ],
-                "version": "1.1"
+                "version": "1.2.0"
             ]
         ])
         let message = URLSessionWebSocketTask.Message.string(json.rawString()!)
@@ -185,7 +185,7 @@ struct WebSocketClientTests {
                 "user": [
                     "clientID": 2023
                 ],
-                "version": "1.1"
+                "version": "1.2.0"
             ]
         ])
         let message = URLSessionWebSocketTask.Message.string(json.rawString()!)
@@ -227,7 +227,7 @@ struct WebSocketClientTests {
             #expect(json["data"]["action"] == "connect")
             #expect(json["data"]["status"] == "logout")
             #expect(json["data"]["user"]["clientID"].uIntValue == user.clientID)
-            #expect(json["data"]["version"] == "1.1.0")
+            #expect(json["data"]["version"].stringValue == webSocketClient.version.description)
         default:
             #expect(Bool(false), "WebSocket消息应为字符串类型.")
         }
@@ -257,7 +257,7 @@ struct WebSocketClientTests {
                 "user": [
                     "clientID": 2023
                 ],
-                "version": "1.1"
+                "version": "1.2.0"
             ]
         ])
         let message = URLSessionWebSocketTask.Message.string(json.rawString()!)
@@ -293,7 +293,7 @@ struct WebSocketClientTests {
             #expect(json["data"]["action"] == "connect")
             #expect(json["data"]["status"] == "login")
             #expect(json["data"]["user"]["clientID"].uIntValue == user.clientID)
-            #expect(json["data"]["version"] == "1.1.0")
+            #expect(json["data"]["version"].stringValue == webSocketClient.version.description)
         default:
             #expect(Bool(false), "WebSocket消息应为字符串类型.")
         }
