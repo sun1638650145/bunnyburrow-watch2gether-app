@@ -81,4 +81,17 @@ class FriendsViewModel {
 
         return User(avatar: friend.avatar, clientID: clientID, name: friend.name)
     }
+
+    /// 更新好友用户信息.
+    ///
+    /// - Parameters:
+    ///   - friend: 好友用户信息.
+    func updateFriend(friend: User) {
+        guard let existingFriend = self.friends[friend.clientID]
+        else {
+            return
+        }
+
+        existingFriend.update(friend.avatar, friend.name)
+    }
 }
