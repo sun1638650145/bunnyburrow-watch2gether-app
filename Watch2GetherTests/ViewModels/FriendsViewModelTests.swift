@@ -62,4 +62,18 @@ struct FriendsViewModelTests {
         #expect(friend1?.name == user.name)
         #expect(friend2?.clientID == nil)
     }
+
+    @Test
+    func updateFriend() {
+        let friendsViewModel = FriendsViewModel()
+        let user = User(clientID: 2026, name: "Steve")
+
+        friendsViewModel.addFriend(friend: user)
+        friendsViewModel.updateFriend(friend: User(avatar: "base64", clientID: 2026, name: "A"))
+
+        let friend = friendsViewModel.searchFriend(by: user.clientID)
+
+        #expect(friend?.avatar == "base64")
+        #expect(friend?.name == "A")
+    }
 }
