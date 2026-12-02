@@ -82,16 +82,31 @@ class FriendsViewModel {
         return User(avatar: friend.avatar, clientID: clientID, name: friend.name)
     }
 
-    /// 更新好友用户信息.
+    /// 更新好友头像.
     ///
     /// - Parameters:
-    ///   - friend: 好友用户信息.
-    func updateFriend(friend: User) {
-        guard let existingFriend = self.friends[friend.clientID]
+    ///   - clientID: 好友的客户端ID.
+    ///   - newAvatar: 新的头像的Base-64.
+    func updateFriendAvatar(by clientID: UInt, to newAvatar: String?) {
+        guard let friend = self.friends[clientID]
         else {
             return
         }
 
-        existingFriend.update(friend.avatar, friend.name)
+        friend.updateAvatar(newAvatar)
+    }
+
+    /// 更新好友昵称.
+    ///
+    /// - Parameters:
+    ///   - clientID: 好友的客户端ID.
+    ///   - newName: 新的昵称.
+    func updateFriendName(by clientID: UInt, to newName: String) {
+        guard let friend = self.friends[clientID]
+        else {
+            return
+        }
+
+        friend.updateName(newName)
     }
 }
