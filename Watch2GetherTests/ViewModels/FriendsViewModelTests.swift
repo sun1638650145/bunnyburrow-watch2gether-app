@@ -64,16 +64,38 @@ struct FriendsViewModelTests {
     }
 
     @Test
-    func updateFriend() {
+    func updateFriendAvatar() {
         let friendsViewModel = FriendsViewModel()
         let user = User(clientID: 2026, name: "Steve")
 
         friendsViewModel.addFriend(friend: user)
-        friendsViewModel.updateFriend(friend: User(avatar: "base64", clientID: 2026, name: "A"))
 
-        let friend = friendsViewModel.searchFriend(by: user.clientID)
+        var friend = friendsViewModel.searchFriend(by: user.clientID)
+
+        #expect(friend?.avatar == nil)
+
+        friendsViewModel.updateFriendAvatar(by: user.clientID, to: "base64")
+
+        friend = friendsViewModel.searchFriend(by: user.clientID)
 
         #expect(friend?.avatar == "base64")
+    }
+
+    @Test
+    func updateFriendName() {
+        let friendsViewModel = FriendsViewModel()
+        let user = User(clientID: 2026, name: "Steve")
+
+        friendsViewModel.addFriend(friend: user)
+
+        var friend = friendsViewModel.searchFriend(by: user.clientID)
+
+        #expect(friend?.name == "Steve")
+
+        friendsViewModel.updateFriendName(by: user.clientID, to: "A")
+
+        friend = friendsViewModel.searchFriend(by: user.clientID)
+
         #expect(friend?.name == "A")
     }
 }
