@@ -24,13 +24,19 @@ class Friend {
         self.onlineStatus = onlineStatus
     }
 
-    /// 更新好友信息.
+    /// 更新好友头像.
     ///
     /// - Parameters:
     ///   - newAvatar: 新的头像的Base-64.
-    ///   - newName: 新的昵称.
-    func update(_ newAvatar: String?, _ newName: String) {
+    func updateAvatar(_ newAvatar: String?) {
         self.avatar = newAvatar
+    }
+
+    /// 更新好友昵称.
+    ///
+    /// - Parameters:
+    ///   - newName: 新的昵称.
+    func updateName(_ newName: String) {
         self.name = newName
     }
 
