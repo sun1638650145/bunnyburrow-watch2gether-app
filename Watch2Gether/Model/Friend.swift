@@ -7,7 +7,10 @@
 //  Created by Steve R. Sun on 2024/12/26.
 //
 
+import Observation
+
 /// 好友信息.
+@Observable
 class Friend {
     /// 头像的Base-64.
     var avatar: String?

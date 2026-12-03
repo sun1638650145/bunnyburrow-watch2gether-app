@@ -62,9 +62,6 @@ class FriendsViewModel {
     func offlineFriend(by clientID: UInt) {
         if let friend = self.friends[clientID] {
             friend.updateOnlineStatus(to: false)
-
-            /// `OrderedDictionary`结构体是值类型, 需要显式重新赋值.
-            self.friends[clientID] = friend
         }
     }
 
