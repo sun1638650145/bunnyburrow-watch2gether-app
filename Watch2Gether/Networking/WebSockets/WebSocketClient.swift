@@ -302,7 +302,12 @@ class WebSocketClient {
     /// - Parameters:
     ///   - data: 收到的数据.
     private func handleUserAction(_ data: JSON) {
-        if data["user"]["name"].exists() {
+        if data["user"]["avatar"].exists() {
+            self.emit(
+                eventName: "updateFriendAvatar",
+                params: (data["user"]["clientID"].uIntValue, data["user"]["avatar"].string)
+            )
+        } else if data["user"]["name"].exists() {
             self.emit(
                 eventName: "updateFriendName",
                 params: (data["user"]["clientID"].uIntValue, data["user"]["name"].stringValue)

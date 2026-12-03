@@ -73,6 +73,9 @@ extension WebSocketClient {
         })
         self.on(eventName: "offlineAllFriends", listener: friendsViewModel.offlineAllFriends)
         self.on(eventName: "offlineFriend", listener: friendsViewModel.offlineFriend(by:))
+        self.on(eventName: "updateFriendAvatar", listener: { (clientID: UInt, newAvatar: String?) in
+            friendsViewModel.updateFriendAvatar(by: clientID, to: newAvatar)
+        })
         self.on(eventName: "updateFriendName", listener: { (clientID: UInt, newName: String) in
             friendsViewModel.updateFriendName(by: clientID, to: newName)
         })
