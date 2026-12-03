@@ -287,7 +287,7 @@ class WebSocketClient {
         }
     }
 
-    /// 处理WebSocket服务器操作类型为`player`的消息, `player`操作用于同步视频播放状态, 包括控制视频的播放/暂停, 修改播放进度和调整播放速率.
+    /// 处理WebSocket服务器操作类型为`player`的消息, `player`操作用于同步视频播放状态, 包括控制视频的播放/暂停, 修改播放进度, 切换视频源和调整播放速率.
     ///
     /// - Parameters:
     ///   - data: 收到的数据.
@@ -295,6 +295,19 @@ class WebSocketClient {
         /// 同步播放器状态并打开播放器模态框.
         self.emit(eventName: "receivePlayerSync", params: data["command"])
         self.emit(eventName: "openModal", params: (data["command"], data["user"]["clientID"].uIntValue))
+    }
+
+    /// 处理WebSocket服务器操作类型为`user`的消息, `user`操作用于个人信息的更新.
+    ///
+    /// - Parameters:
+    ///   - data: 收到的数据.
+    private func handleUserAction(_ data: JSON) {
+        if data["user"]["name"].exists() {
+            self.emit(
+                eventName: "updateFriendName",
+                params: (data["user"]["clientID"].uIntValue, data["user"]["name"].stringValue)
+            )
+        }
     }
 
     /// 将收到的WebSocket消息分发处理(订阅`messagePublisher`).
@@ -313,6 +326,8 @@ class WebSocketClient {
                         self.handleConnectAction(data)
                     case "player":
                         self.handlePlayerAction(data)
+                    case "user":
+                        self.handleUserAction(data)
                     default:
                         break
                     }
