@@ -14,6 +14,8 @@ import OSLog
 
 import SwiftyJSON
 
+// swiftlint:disable file_length
+
 /// WebSocket客户端.
 @Observable
 class WebSocketClient {
