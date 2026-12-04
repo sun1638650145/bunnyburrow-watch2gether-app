@@ -298,4 +298,74 @@ struct WebSocketClientTests {
             #expect(Bool(false), "WebSocket消息应为字符串类型.")
         }
     }
+
+    @Test
+    func userActionEmitsUpdateFriendAvatar() {
+        let mockSocket = MockWebSocketTask()
+        let webSocketClient = WebSocketClient(createSocket: { _ in
+            return mockSocket
+        })
+        let user = User(clientID: 2026, name: "Steve")
+
+        /// 记录接收到的好友的客户端ID和新的头像的Base-64.
+        var received: (clientID: UInt, newAvatar: String?)?
+
+        webSocketClient.connect("wss://example.com/ws/", user)
+        webSocketClient.on(eventName: "updateFriendAvatar", listener: { clientID, newAvatar in
+            received = (clientID, newAvatar)
+        })
+
+        let json = JSON([
+            "props": ["type": "webSocket.broadcast"],
+            "data": [
+                "action": "user",
+                "user": [
+                    "avatar": "base64",
+                    "clientID": 2023
+                ],
+                "version": "1.2.0"
+            ]
+        ])
+        let message = URLSessionWebSocketTask.Message.string(json.rawString()!)
+
+        mockSocket.simulateSystemIncomingMessage(message)
+
+        #expect(received?.newAvatar == json["data"]["user"]["avatar"].string)
+        #expect(received?.clientID == json["data"]["user"]["clientID"].uIntValue)
+    }
+
+    @Test
+    func userActionEmitsUpdateFriendName() {
+        let mockSocket = MockWebSocketTask()
+        let webSocketClient = WebSocketClient(createSocket: { _ in
+            return mockSocket
+        })
+        let user = User(clientID: 2026, name: "Steve")
+
+        /// 记录接收到的好友的客户端ID和新的昵称.
+        var received: (clientID: UInt, newName: String)?
+
+        webSocketClient.connect("wss://example.com/ws/", user)
+        webSocketClient.on(eventName: "updateFriendName", listener: { clientID, newName in
+            received = (clientID, newName)
+        })
+
+        let json = JSON([
+            "props": ["type": "websocket.broadcast"],
+            "data": [
+                "action": "user",
+                "user": [
+                    "clientID": 2023,
+                    "name": "A"
+                ],
+                "version": "1.2.0"
+            ]
+        ])
+        let message = URLSessionWebSocketTask.Message.string(json.rawString()!)
+
+        mockSocket.simulateSystemIncomingMessage(message)
+
+        #expect(received?.clientID == json["data"]["user"]["clientID"].uIntValue)
+        #expect(received?.newName == json["data"]["user"]["name"].stringValue)
+    }
 }
