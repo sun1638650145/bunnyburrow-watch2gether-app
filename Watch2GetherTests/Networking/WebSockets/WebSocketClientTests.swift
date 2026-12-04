@@ -14,6 +14,7 @@ import SwiftyJSON
 
 @testable import Watch2Gether
 
+// swiftlint:disable:next type_body_length
 struct WebSocketClientTests {
     @Test
     func chatActionEmitsReceiveMessage() {
@@ -316,7 +317,7 @@ struct WebSocketClientTests {
         })
 
         let json = JSON([
-            "props": ["type": "webSocket.broadcast"],
+            "props": ["type": "websocket.broadcast"],
             "data": [
                 "action": "user",
                 "user": [
