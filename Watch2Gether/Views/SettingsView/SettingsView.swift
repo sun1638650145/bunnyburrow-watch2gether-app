@@ -23,6 +23,12 @@ struct SettingsView: View {
     /// 用户的昵称草稿.
     @State private var nameDraft: String?
 
+    /// 应用的构建号.
+    private let build: String = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String)!
+
+    /// 应用的版本号.
+    private let version: String = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)!
+
     /// 用户的昵称绑定: 编辑时使用用户的昵称草稿, 未编辑时显示用户的昵称.
     private var nameBinding: Binding<String> {
         Binding<String>(
@@ -92,6 +98,18 @@ struct SettingsView: View {
                     Text(String(user.clientID))
                         .foregroundStyle(Color.secondary)
                 })
+            })
+
+            Section(content: {
+                // ...
+            }, footer: {
+                HStack {
+                    Spacer()
+
+                    Text("Version \(version) (\(build))")
+
+                    Spacer()
+                }
             })
         })
         .hideKeyboard()
