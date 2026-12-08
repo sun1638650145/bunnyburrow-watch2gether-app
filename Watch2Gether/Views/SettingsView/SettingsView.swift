@@ -101,6 +101,18 @@ struct SettingsView: View {
             })
 
             Section(content: {
+                Text("Language")
+
+                Text("Clear Cache")
+            }, footer: {
+                Text(
+                    """
+                    Clearing the cache will delete your saved user and server information and immediately sign you out.
+                    """
+                )
+            })
+
+            Section(content: {
                 // ...
             }, footer: {
                 HStack {

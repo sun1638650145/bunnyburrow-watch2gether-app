@@ -107,6 +107,38 @@
         }
       }
     },
+    "Clear Cache" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Cache"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理缓存"
+          }
+        }
+      }
+    },
+    "Clearing the cache will delete your saved user and server information and immediately sign you out." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clearing the cache will delete your saved user and server information and immediately sign you out."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理缓存将删除已保存的用户和服务器信息, 并立即退出登录."
+          }
+        }
+      }
+    },
     "Client ID" : {
       "localizations" : {
         "en" : {
@@ -266,6 +298,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WebSocket服务地址为空或者不合法, 请重新输入地址并重试."
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多语言"
           }
         }
       }
