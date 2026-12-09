@@ -11,6 +11,7 @@ import SwiftUI
 
 /// `SettingsView`是设置视图.
 struct SettingsView: View {
+    @Environment(AppSettings.self) var appSettings
     @Environment(User.self) var user
     @Environment(WebSocketClient.self) var webSocketClient
 
@@ -19,6 +20,9 @@ struct SettingsView: View {
 
     /// 用户的昵称.
     @AppStorage("Account.name") private var name: String = ""
+
+    /// 是否正在清理缓存.
+    @State private var isClearingCache: Bool = false
 
     /// 用户的昵称草稿.
     @State private var nameDraft: String?
@@ -59,6 +63,11 @@ struct SettingsView: View {
                     AvatarUploader($avatar)
                         .buttonStyle(PlainButtonStyle())
                         .onChange(of: avatar, {
+                            /// 清理缓存时, 跳过发送个人信息的更新.
+                            guard !isClearingCache else {
+                                return
+                            }
+
                             user.updateAvatar(avatar)
                             webSocketClient.sendPersonalInformationUpdate(key: "avatar", value: avatar ?? "")
                         })
@@ -103,7 +112,9 @@ struct SettingsView: View {
             Section(content: {
                 Text("Language")
 
-                Text("Clear Cache")
+                Button(action: clearCache, label: {
+                    Text("Clear Cache")
+                })
             }, footer: {
                 Text(
                     """
@@ -124,16 +135,46 @@ struct SettingsView: View {
                 }
             })
         })
-        .hideKeyboard()
         .navigationTitle("Settings")
+        /// 滚动列表时自动隐藏键盘.
+        .scrollDismissesKeyboard(.immediately)
+    }
+
+    /// 清理缓存并退出登录.
+    private func clearCache() {
+        isClearingCache = true
+
+        /// 断开与WebSocket服务器的连接.
+        webSocketClient.disconnect()
+
+        let keys = [
+            "Account.avatar",
+            "Account.name",
+            "Auth.hasAuthenticated",
+            "Local.bookmarkData",
+            "Server.url",
+            "Server.webSocketUrl"
+        ]
+
+        for key in keys {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+
+        /// 清除认证状态并退出登录.
+        withAnimation(.linear(duration: 0.3), {
+            appSettings.hasAuthenticated = false
+            appSettings.isLoggedIn = false
+        })
     }
 }
 
 #Preview {
+    let appSettings = AppSettings()
     let user = User()
     let webSocketClient = WebSocketClient()
 
     SettingsView()
+        .environment(appSettings)
         .environment(user)
         .environment(webSocketClient)
 }
