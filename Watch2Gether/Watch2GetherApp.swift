@@ -113,6 +113,7 @@ struct Watch2GetherApp: App {
             "Account.avatar",
             "Account.name",
             "Auth.hasAuthenticated",
+            "Local.bookmarkData",
             "Server.url",
             "Server.webSocketUrl"
         ]

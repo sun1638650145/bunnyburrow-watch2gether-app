@@ -199,6 +199,7 @@ struct LoginView: View {
         let keys = [
             "Account.avatar",
             "Account.name",
+            "Local.bookmarkData",
             "Server.url",
             "Server.webSocketUrl"
         ]
