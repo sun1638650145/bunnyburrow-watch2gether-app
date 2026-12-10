@@ -14,6 +14,9 @@ import SwiftUI
 struct MarqueeTextField: View {
     @Binding var text: String
 
+    /// 是否处于编辑焦点.
+    @FocusState private var isFocused: Bool
+
     /// 文本是否正在编辑变量.
     @State private var isEditing: Bool = false
 
@@ -60,8 +63,15 @@ struct MarqueeTextField: View {
             if isEditing {
                 TextField("", text: $text)
                     .autocorrectionDisabled()
+                    .focused($isFocused)
                     .foregroundStyle(color)
                     .multilineTextAlignment(textAlignment)
+                    .onChange(of: isFocused, {
+                        if !isFocused {
+                            onTextSubmit(text)
+                            isEditing = false
+                        }
+                    })
                     .onSubmit({
                         onTextSubmit(text)
                         isEditing = false
