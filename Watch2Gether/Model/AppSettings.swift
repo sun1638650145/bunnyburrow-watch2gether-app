@@ -57,6 +57,14 @@ class AppSettings {
         }
     }
 
+    /// 状态信息: 应用当前选择语言对应的标签.
+    var languageTag: String = "auto"
+
+    /// 状态信息: 应用当前选择的`Locale`, 选择`auto`时则跟随系统.
+    var locale: Locale {
+        languageTag == "auto" ? .autoupdatingCurrent : Locale(identifier: languageTag)
+    }
+
     /// 显示弹幕聊天消息输入视图.
     var showDanmakuMessageInput: Bool = false
 

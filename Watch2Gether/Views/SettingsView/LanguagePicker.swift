@@ -11,8 +11,7 @@ import SwiftUI
 
 /// `LanguagePicker`是用于语言选择的视图, 允许用户选择应用显示的语言.
 struct LanguagePicker: View {
-    /// 应用当前选择的语言.
-    @State private var appLanguage: String = "auto"
+    @Environment(AppSettings.self) var appSettings
 
     /// 支持的应用语言名称和对应的标签.
     private let languages: [(name: LocalizedStringResource, tag: String)] = [
@@ -21,8 +20,16 @@ struct LanguagePicker: View {
         ("简体中文", "zh-Hans")
     ]
 
+    /// 应用语言对应的标签绑定.
+    private var languageTagBinding: Binding<String> {
+        Binding<String>(
+            get: { appSettings.languageTag },
+            set: { appSettings.languageTag = $0 }
+        )
+    }
+
     var body: some View {
-        Picker("Language", selection: $appLanguage, content: {
+        Picker("Language", selection: languageTagBinding, content: {
             ForEach(languages, id: \.tag, content: { language in
                 Text(language.name)
                     .tag(language.tag)
@@ -32,7 +39,10 @@ struct LanguagePicker: View {
 }
 
 #Preview {
+    let appSettings = AppSettings()
+
     List {
         LanguagePicker()
+            .environment(appSettings)
     }
 }
