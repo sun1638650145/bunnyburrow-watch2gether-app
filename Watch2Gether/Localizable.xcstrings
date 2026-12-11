@@ -91,6 +91,22 @@
         }
       }
     },
+    "Automatic" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟随系统"
+          }
+        }
+      }
+    },
     "Clear" : {
       "localizations" : {
         "en" : {
@@ -172,6 +188,9 @@
       }
     },
     "Copyright © 2026 Steve R. Sun" : {
+      "shouldTranslate" : false
+    },
+    "English" : {
       "shouldTranslate" : false
     },
     "Enter streaming URL or select local file" : {
@@ -649,6 +668,9 @@
           }
         }
       }
+    },
+    "简体中文" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

@@ -110,7 +110,7 @@ struct SettingsView: View {
             })
 
             Section(content: {
-                Text("Language")
+                LanguagePicker()
 
                 Button(action: clearCache, label: {
                     Text("Clear Cache")
