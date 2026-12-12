@@ -58,7 +58,21 @@ class AppSettings {
     }
 
     /// 状态信息: 应用当前选择语言对应的标签.
-    var languageTag: String = "auto"
+    @ObservationIgnored
+    var languageTag: String {
+        get {
+            /// 通知`Observation`, `languageTag`被访问时, 注册依赖关系, 使观察该属性的视图在值变化时自动刷新.
+            access(keyPath: \.languageTag)
+
+            return UserDefaults.standard.string(forKey: "Settings.languageTag") ?? "auto"
+        }
+        set {
+            /// 通知`Observation`, `languageTag`的值即将变化, 在闭包执行完成后, 通知观察该属性的视图刷新.
+            withMutation(keyPath: \.languageTag, {
+                UserDefaults.standard.set(newValue, forKey: "Settings.languageTag")
+            })
+        }
+    }
 
     /// 状态信息: 应用当前选择的`Locale`, 选择`auto`时则跟随系统.
     var locale: Locale {

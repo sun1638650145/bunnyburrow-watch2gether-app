@@ -116,7 +116,8 @@ struct Watch2GetherApp: App {
             "Auth.hasAuthenticated",
             "Local.bookmarkData",
             "Server.url",
-            "Server.webSocketUrl"
+            "Server.webSocketUrl",
+            "Settings.languageTag"
         ]
 
         for key in keys {

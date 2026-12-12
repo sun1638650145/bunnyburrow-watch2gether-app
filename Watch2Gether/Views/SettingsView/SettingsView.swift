@@ -153,7 +153,8 @@ struct SettingsView: View {
             "Auth.hasAuthenticated",
             "Local.bookmarkData",
             "Server.url",
-            "Server.webSocketUrl"
+            "Server.webSocketUrl",
+            "Settings.languageTag"
         ]
 
         for key in keys {
