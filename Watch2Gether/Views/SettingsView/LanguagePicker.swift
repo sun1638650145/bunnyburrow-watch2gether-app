@@ -13,14 +13,7 @@ import SwiftUI
 struct LanguagePicker: View {
     @Environment(AppSettings.self) var appSettings
 
-    /// 支持的应用语言名称和对应的标签.
-    private let languages: [(name: LocalizedStringResource, tag: String)] = [
-        ("Automatic", "auto"),
-        ("English", "en"),
-        ("简体中文", "zh-Hans")
-    ]
-
-    /// 应用语言对应的标签绑定.
+    /// 应用显示语言对应的标签绑定.
     private var languageTagBinding: Binding<String> {
         Binding<String>(
             get: { appSettings.languageTag },
@@ -30,7 +23,7 @@ struct LanguagePicker: View {
 
     var body: some View {
         Picker("Language", selection: languageTagBinding, content: {
-            ForEach(languages, id: \.tag, content: { language in
+            ForEach(AppLanguage.allCases, content: { language in
                 Text(language.name)
                     .tag(language.tag)
             })
