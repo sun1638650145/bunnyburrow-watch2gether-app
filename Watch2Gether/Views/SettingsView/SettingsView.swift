@@ -9,7 +9,7 @@
 
 import SwiftUI
 
-/// `SettingsView`是设置视图.
+/// `SettingsView`是设置视图, 用户可以更新个人信息, 选择应用显示的语言和清理缓存.
 struct SettingsView: View {
     @Environment(AppSettings.self) var appSettings
     @Environment(User.self) var user

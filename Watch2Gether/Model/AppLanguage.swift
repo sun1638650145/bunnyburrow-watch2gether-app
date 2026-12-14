@@ -32,7 +32,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         }
     }
 
-    /// 支持的应用显示语言的标签.
+    /// 支持的应用显示语言对应的标签.
     var tag: String {
         return rawValue
     }
