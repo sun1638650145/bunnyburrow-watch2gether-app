@@ -114,6 +114,7 @@ struct SettingsView: View {
 
                 Button(action: clearCache, label: {
                     Text("Clear Cache")
+                        .foregroundStyle(Color.alertError)
                 })
             }, footer: {
                 Text(
