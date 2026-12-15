@@ -15,52 +15,54 @@ struct HomeView: View {
     @Environment(AppSettings.self) var appSettings
 
     var body: some View {
-        ZStack {
-            Color.background
-                .hideKeyboard()
-                .ignoresSafeArea()
+        NavigationStack(root: {
+            ZStack {
+                Color.background
+                    .hideKeyboard()
+                    .ignoresSafeArea()
 
-            if appSettings.isPlayerFullScreen {
-                VideoPlayer()
-                    .hideHomeIndicator()
-                    /// 隐藏状态栏.
-                    .statusBarHidden(true)
-                    .transition(.scale(scale: 1.1))
+                if appSettings.isPlayerFullScreen {
+                    VideoPlayer()
+                        .hideHomeIndicator()
+                        /// 隐藏状态栏.
+                        .statusBarHidden(true)
+                        .transition(.scale(scale: 1.1))
 
-                DanmakuSpace()
-            } else {
-                GeometryReader(content: { geometry in
-                    if geometry.size.width > geometry.size.height {
-                        /// 设置横向布局.
-                        HStack(spacing: 0, content: {
-                            VideoPlayer()
-                                /// 固定视频播放器的宽度为窗口的70%.
-                                .frame(width: geometry.size.width * 0.7)
+                    DanmakuSpace()
+                } else {
+                    GeometryReader(content: { geometry in
+                        if geometry.size.width > geometry.size.height {
+                            /// 设置横向布局.
+                            HStack(spacing: 0, content: {
+                                VideoPlayer()
+                                    /// 固定视频播放器的宽度为窗口的70%.
+                                    .frame(width: geometry.size.width * 0.7)
 
+                                VStack(spacing: 0, content: {
+                                    FriendsList()
+
+                                    ConversationSpace()
+                                })
+                            })
+                        } else {
+                            /// 设置纵向布局.
                             VStack(spacing: 0, content: {
+                                VideoPlayer()
+                                    /// 设置视频播放器按16:9宽高比显示.
+                                    .aspectRatio(16 / 9, contentMode: .fit)
+
                                 FriendsList()
 
                                 ConversationSpace()
                             })
-                        })
-                    } else {
-                        /// 设置纵向布局.
-                        VStack(spacing: 0, content: {
-                            VideoPlayer()
-                                /// 设置视频播放器按16:9宽高比显示.
-                                .aspectRatio(16 / 9, contentMode: .fit)
-
-                            FriendsList()
-
-                            ConversationSpace()
-                        })
-                    }
-                })
-                .ignoresSafeArea(.keyboard)
-                /// 显示状态栏.
-                .statusBarHidden(false)
+                        }
+                    })
+                    .ignoresSafeArea(.keyboard)
+                    /// 显示状态栏.
+                    .statusBarHidden(false)
+                }
             }
-        }
+        })
     }
 }
 
