@@ -60,7 +60,9 @@ struct Watch2GetherApp: App {
                 .environment(playerViewModel)
                 .environment(videosViewModel)
                 .environment(webSocketClient)
+                #if os(iOS)
                 .environment(\.locale, appSettings.locale)
+                #endif
                 .focusedSceneValue(appSettings)
                 .focusedSceneValue(user)
                 .focusedSceneValue(playerViewModel)

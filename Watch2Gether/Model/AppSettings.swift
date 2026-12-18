@@ -57,6 +57,7 @@ class AppSettings {
         }
     }
 
+    #if os(iOS)
     /// 状态信息: 应用当前选择语言对应的标签.
     @ObservationIgnored
     var languageTag: String {
@@ -78,6 +79,7 @@ class AppSettings {
     var locale: Locale {
         languageTag == "auto" ? .autoupdatingCurrent : Locale(identifier: languageTag)
     }
+    #endif
 
     /// 显示弹幕聊天消息输入视图.
     var showDanmakuMessageInput: Bool = false

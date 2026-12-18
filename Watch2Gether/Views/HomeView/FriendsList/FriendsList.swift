@@ -53,7 +53,9 @@ struct FriendsList: View {
                 ScrollView(.horizontal, content: {
                     HStack {
                         NavigationLink(destination: {
+                            #if os(iOS)
                             SettingsView()
+                            #endif
                         }, label: {
                             VStack {
                                 Image(base64: user.avatar ?? "")
