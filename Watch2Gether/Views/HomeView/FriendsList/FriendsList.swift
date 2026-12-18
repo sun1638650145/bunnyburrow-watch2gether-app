@@ -52,25 +52,7 @@ struct FriendsList: View {
             if showFriendsListDetail {
                 ScrollView(.horizontal, content: {
                     HStack {
-                        NavigationLink(destination: {
-                            #if os(iOS)
-                            SettingsView()
-                            #endif
-                        }, label: {
-                            VStack {
-                                Image(base64: user.avatar ?? "")
-                                    .resizable()
-                                    .scaledToFill()
-                                    .clipShape(Circle())
-                                    .frame(width: 50, height: 50)
-                                    .overlay(content: {
-                                        Circle().stroke(Color.avatarBorder, lineWidth: 2)
-                                    })
-
-                                MarqueeText(user.name, duration: 6.0, color: .foreground, font: .footnote)
-                            }
-                            .frame(width: 60, height: 80)
-                        })
+                        PersonalInformationSettingsButton()
 
                         ForEach(onlineFriends.dropFirst(), content: { friend in
                             VStack {
