@@ -108,6 +108,12 @@ struct Watch2GetherApp: App {
         #if os(macOS)
         .windowStyle(HiddenTitleBarWindowStyle())
         #endif
+
+        #if os(macOS)
+        Settings {
+            SettingsView()
+        }
+        #endif
     }
 
     /// 重置应用的持久化状态.
