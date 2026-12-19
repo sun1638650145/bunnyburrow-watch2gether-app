@@ -17,6 +17,9 @@ struct SettingsView: View {
                 .bold()
                 .font(.largeTitle)
         }
+        .background(content: {
+            SettingsWindowView()
+        })
         .frame(width: 800, height: 600)
         .navigationTitle("Settings")
         /// 隐藏标题栏的背景.
