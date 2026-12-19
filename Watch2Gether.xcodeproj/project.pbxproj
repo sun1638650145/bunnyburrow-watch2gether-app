@@ -239,7 +239,6 @@
 				Model/AppLanguage.swift,
 				"Preview Content/Preview Assets.xcassets",
 				Views/ContentView.swift,
-				Views/HomeView/FriendsList/PersonalInformation.swift,
 				Views/HomeView/HomeView.swift,
 				Views/HomeView/MessageInput/MessageField.swift,
 				Views/HomeView/MessageInput/MessageInput.swift,

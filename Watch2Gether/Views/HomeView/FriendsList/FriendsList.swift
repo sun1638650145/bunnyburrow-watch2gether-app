@@ -13,6 +13,9 @@ import SwiftUI
 struct FriendsList: View {
     @Environment(User.self) var user
     @Environment(FriendsViewModel.self) var friendsViewModel
+    #if os(macOS)
+    @Environment(\.openSettings) private var openSettings
+    #endif
 
     /// 显示在线好友列表详细信息的变量.
     @State private var showFriendsListDetail: Bool = true
@@ -52,11 +55,20 @@ struct FriendsList: View {
             if showFriendsListDetail {
                 ScrollView(.horizontal, content: {
                     HStack {
+                        #if os(iOS)
                         NavigationLink(destination: {
                             SettingsView()
                         }, label: {
                             PersonalInformation()
                         })
+                        #elseif os(macOS)
+                        Button(action: {
+                            openSettings()
+                        }, label: {
+                            PersonalInformation()
+                        })
+                        .buttonStyle(PlainButtonStyle())
+                        #endif
 
                         ForEach(onlineFriends.dropFirst(), content: { friend in
                             VStack {
