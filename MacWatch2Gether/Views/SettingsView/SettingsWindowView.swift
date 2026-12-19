@@ -21,3 +21,7 @@ struct SettingsWindowView: NSViewRepresentable {
         // ...
     }
 }
+
+#Preview {
+    SettingsWindowView()
+}
