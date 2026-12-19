@@ -52,7 +52,11 @@ struct FriendsList: View {
             if showFriendsListDetail {
                 ScrollView(.horizontal, content: {
                     HStack {
-                        PersonalInformationSettingsButton()
+                        NavigationLink(destination: {
+                            SettingsView()
+                        }, label: {
+                            PersonalInformation()
+                        })
 
                         ForEach(onlineFriends.dropFirst(), content: { friend in
                             VStack {
