@@ -1,7 +1,7 @@
 //
 //  Copyright © 2024-2026 Steve R. Sun. All rights reserved.
 //
-//  PersonalInformation.swift
+//  UserProfile.swift
 //  Watch2Gether
 //
 //  Created by Steve R. Sun on 2026/12/19.
@@ -9,8 +9,8 @@
 
 import SwiftUI
 
-/// `PersonalInformation`是用于显示用户个人信息的视图.
-struct PersonalInformation: View {
+/// `UserProfile`是用于显示用户个人信息的视图.
+struct UserProfile: View {
     @Environment(User.self) var user
 
     var body: some View {
@@ -33,6 +33,6 @@ struct PersonalInformation: View {
 #Preview {
     let user = User()
 
-    PersonalInformation()
+    UserProfile()
         .environment(user)
 }

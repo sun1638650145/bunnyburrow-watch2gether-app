@@ -59,13 +59,13 @@ struct FriendsList: View {
                         NavigationLink(destination: {
                             SettingsView()
                         }, label: {
-                            PersonalInformation()
+                            UserProfile()
                         })
                         #elseif os(macOS)
                         Button(action: {
                             openSettings()
                         }, label: {
-                            PersonalInformation()
+                            UserProfile()
                         })
                         .buttonStyle(PlainButtonStyle())
                         #endif
