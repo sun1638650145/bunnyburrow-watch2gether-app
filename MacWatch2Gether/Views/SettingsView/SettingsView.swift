@@ -12,13 +12,25 @@ import SwiftUI
 /// `SettingsView`是设置视图.
 struct SettingsView: View {
     var body: some View {
-        VStack {
-            Text("Watch2Gether")
-                .bold()
-                .font(.largeTitle)
+        List(content: {
+            Section(content: {
+                HStack(content: {
+                    Spacer()
 
-            LanguagePicker()
-        }
+                    Text("Watch2Gether")
+                        .bold()
+                        .font(.largeTitle)
+
+                    Spacer()
+                })
+                /// 隐藏当前行的分隔符.
+                .listRowSeparator(.hidden)
+            })
+
+            Section(content: {
+                LanguagePicker()
+            })
+        })
         .background(content: {
             SettingsWindowView()
         })
