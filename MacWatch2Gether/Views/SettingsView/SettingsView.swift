@@ -12,15 +12,17 @@ import SwiftUI
 /// `SettingsView`是设置视图.
 struct SettingsView: View {
     var body: some View {
-        ZStack {
+        VStack {
             Text("Watch2Gether")
                 .bold()
                 .font(.largeTitle)
+
+            LanguagePicker()
         }
         .background(content: {
             SettingsWindowView()
         })
-        .frame(width: 800, height: 600)
+        .frame(width: 300, height: 600)
         .navigationTitle("Settings")
         /// 隐藏标题栏的背景.
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
@@ -28,5 +30,8 @@ struct SettingsView: View {
 }
 
 #Preview {
+    let appSettings = AppSettings()
+
     SettingsView()
+        .environment(appSettings)
 }
