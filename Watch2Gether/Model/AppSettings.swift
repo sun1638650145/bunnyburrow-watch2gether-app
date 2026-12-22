@@ -67,6 +67,15 @@ class AppSettings {
             return UserDefaults.standard.string(forKey: "Settings.languageTag") ?? AppLanguage.automatic.tag
         }
         set {
+            /// 修改macOS上菜单栏的显示语言.
+            #if os(macOS)
+            if newValue == "auto" {
+                UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+            } else {
+                UserDefaults.standard.set([newValue], forKey: "AppleLanguages")
+            }
+            #endif
+
             /// 通知`Observation`, `languageTag`的值即将变化, 在闭包执行完成后, 通知观察该属性的视图刷新.
             withMutation(keyPath: \.languageTag, {
                 UserDefaults.standard.set(newValue, forKey: "Settings.languageTag")
