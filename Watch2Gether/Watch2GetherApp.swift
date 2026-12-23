@@ -131,5 +131,9 @@ struct Watch2GetherApp: App {
         for key in keys {
             UserDefaults.standard.removeObject(forKey: key)
         }
+
+        #if os(macOS)
+        UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+        #endif
     }
 }
