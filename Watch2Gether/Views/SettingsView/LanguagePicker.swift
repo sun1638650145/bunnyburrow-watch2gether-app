@@ -13,11 +13,26 @@ import SwiftUI
 struct LanguagePicker: View {
     @Environment(AppSettings.self) var appSettings
 
+    /// 是否呈现提示信息.
+    #if os(macOS)
+    @State private var isPresented: Bool = false
+    #endif
+
     /// 应用显示语言对应的标签绑定.
     private var languageTagBinding: Binding<String> {
         Binding<String>(
             get: { appSettings.languageTag },
-            set: { appSettings.languageTag = $0 }
+            set: {
+                guard $0 != appSettings.languageTag else {
+                    return
+                }
+
+                appSettings.languageTag = $0
+
+                #if os(macOS)
+                isPresented = true
+                #endif
+            }
         )
     }
 
@@ -28,7 +43,29 @@ struct LanguagePicker: View {
                     .tag(language.tag)
             })
         })
+        #if os(macOS)
+        .alert("Confirm Language Change", isPresented: $isPresented, actions: {
+            Button(role: .cancel, action: {
+                // ...
+            }, label: {
+                Text("Cancel")
+            })
+
+            Button(action: restartApplication, label: {
+                Text("OK")
+            })
+        }, message: {
+            Text("Language changes take effect after restarting the app. Restart now?")
+        })
+        #endif
     }
+
+    /// 重新启动应用程序.
+    #if os(macOS)
+    private func restartApplication() {
+        // ...
+    }
+    #endif
 }
 
 #Preview {

@@ -107,6 +107,22 @@
         }
       }
     },
+    "Cancel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
     "Clear" : {
       "localizations" : {
         "en" : {
@@ -167,6 +183,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "客户端ID"
+          }
+        }
+      }
+    },
+    "Confirm Language Change" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm Language Change"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认更改语言"
           }
         }
       }
@@ -337,6 +369,22 @@
         }
       }
     },
+    "Language changes take effect after restarting the app. Restart now?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language changes take effect after restarting the app. Restart now?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改语言需要重启应用才能生效, 现在重启吗?"
+          }
+        }
+      }
+    },
     "Loading..." : {
       "localizations" : {
         "en" : {
@@ -413,6 +461,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "昵称不能为空, 请输入昵称并重试."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确定"
           }
         }
       }
