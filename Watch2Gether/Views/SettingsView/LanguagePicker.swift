@@ -17,9 +17,12 @@ import SwiftUI
 struct LanguagePicker: View {
     @Environment(AppSettings.self) var appSettings
 
-    /// 是否呈现提示信息.
     #if os(macOS)
+    /// 是否呈现提示信息.
     @State private var isPresented: Bool = false
+
+    /// 等待用户确认的新语言对应的标签.
+    @State private var pendingLanguageTag: String?
     #endif
 
     /// 应用显示语言对应的标签绑定.
@@ -31,9 +34,13 @@ struct LanguagePicker: View {
                     return
                 }
 
+                #if os(iOS)
                 appSettings.languageTag = $0
 
-                #if os(macOS)
+                /// 暂存新的语言标签, 等待用户确认后再写入.
+                #elseif os(macOS)
+                pendingLanguageTag = $0
+
                 isPresented = true
                 #endif
             }
@@ -50,12 +57,20 @@ struct LanguagePicker: View {
         #if os(macOS)
         .alert("Confirm Language Change", isPresented: $isPresented, actions: {
             Button(role: .cancel, action: {
-                // ...
+                pendingLanguageTag = nil
             }, label: {
                 Text("Cancel")
             })
 
-            Button(action: restartApplication, label: {
+            Button(action: {
+                /// 用户确认后写入新的语言标签.
+                if let languageTag = pendingLanguageTag {
+                    appSettings.languageTag = languageTag
+                }
+                pendingLanguageTag = nil
+
+                restartApplication()
+            }, label: {
                 Text("OK")
             })
         }, message: {
