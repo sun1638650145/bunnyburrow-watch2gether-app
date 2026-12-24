@@ -7,6 +7,10 @@
 //  Created by Steve R. Sun on 2026/12/11.
 //
 
+#if os(macOS)
+import AppKit
+import Foundation
+#endif
 import SwiftUI
 
 /// `LanguagePicker`是用于语言选择的视图, 允许用户选择应用显示的语言.
@@ -63,7 +67,27 @@ struct LanguagePicker: View {
     /// 重新启动应用程序.
     #if os(macOS)
     private func restartApplication() {
-        // ...
+        let configuration = NSWorkspace.OpenConfiguration()
+
+        /// 创建一个新的应用程序实例.
+        configuration.createsNewApplicationInstance = true
+
+        /// 根据应用程序的`bundleURL`启动新的实例.
+        NSWorkspace.shared.openApplication(
+            at: Bundle.main.bundleURL,
+            configuration: configuration,
+            completionHandler: { _, error in
+                DispatchQueue.main.async(execute: {
+                    if let error = error {
+                        /// 显示错误提示信息.
+                        NSApplication.shared.presentError(error)
+                    } else {
+                        /// 关闭当前的实例.
+                        NSApplication.shared.terminate(nil)
+                    }
+                })
+            }
+        )
     }
     #endif
 }
