@@ -111,6 +111,7 @@ struct Watch2GetherApp: App {
         Settings {
             SettingsView()
                 .environment(appSettings)
+                .environment(webSocketClient)
                 .environment(\.locale, appSettings.locale)
         }
         #endif

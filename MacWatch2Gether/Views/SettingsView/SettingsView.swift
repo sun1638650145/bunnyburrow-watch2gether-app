@@ -11,6 +11,9 @@ import SwiftUI
 
 /// `SettingsView`是设置视图.
 struct SettingsView: View {
+    @Environment(AppSettings.self) var appSettings
+    @Environment(WebSocketClient.self) var webSocketClient
+
     var body: some View {
         List(content: {
             Section(content: {
@@ -29,6 +32,17 @@ struct SettingsView: View {
 
             Section(content: {
                 LanguagePicker()
+
+                Button(action: clearCache, label: {
+                    Text("Clear Cache")
+                        .foregroundStyle(Color.alertError)
+                })
+            }, footer: {
+                Text(
+                    """
+                    Clearing the cache will delete your saved user and server information and immediately sign you out.
+                    """
+                )
             })
         })
         .background(content: {
@@ -39,11 +53,40 @@ struct SettingsView: View {
         /// 隐藏标题栏的背景.
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
     }
+
+    /// 清理缓存并退出登录.
+    private func clearCache() {
+        /// 断开与WebSocket服务器的连接.
+        webSocketClient.disconnect()
+
+        let keys = [
+            "Account.avatar",
+            "Account.name",
+            "AppleLanguages",
+            "Auth.hasAuthenticated",
+            "Local.bookmarkData",
+            "Server.url",
+            "Server.webSocketUrl",
+            "Settings.languageTag"
+        ]
+
+        for key in keys {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+
+        /// 清除认证状态并退出登录.
+        withAnimation(.linear(duration: 1), {
+            appSettings.hasAuthenticated = false
+            appSettings.isLoggedIn = false
+        })
+    }
 }
 
 #Preview {
     let appSettings = AppSettings()
+    let webSocketClient = WebSocketClient()
 
     SettingsView()
         .environment(appSettings)
+        .environment(webSocketClient)
 }
