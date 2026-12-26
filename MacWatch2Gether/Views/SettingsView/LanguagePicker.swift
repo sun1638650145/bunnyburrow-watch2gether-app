@@ -30,7 +30,7 @@ struct LanguagePicker: View {
                     return
                 }
 
-                /// 暂存新的语言标签, 等待用户确认再写入.
+                /// 暂存新的语言标签, 等待用户确认后再写入.
                 pendingLanguageTag = $0
 
                 isPresented = true
@@ -108,4 +108,5 @@ struct LanguagePicker: View {
 
     LanguagePicker()
         .environment(appSettings)
+        .padding(10)
 }
