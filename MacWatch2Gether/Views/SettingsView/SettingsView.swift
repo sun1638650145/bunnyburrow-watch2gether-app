@@ -15,46 +15,37 @@ struct SettingsView: View {
     @Environment(WebSocketClient.self) var webSocketClient
 
     var body: some View {
-        List(content: {
-            Section(content: {
-                HStack(content: {
-                    Spacer()
+        ScrollView(content: {
+            VStack(spacing: 10, content: {
+                Text("Watch2Gether")
+                    .bold()
+                    .font(.largeTitle)
 
-                    Text("Watch2Gether")
-                        .bold()
-                        .font(.largeTitle)
+                LanguagePicker()
+                    .settingsViewRow()
+                    .clipShape(RoundedRectangle(cornerRadius: 13))
 
-                    Spacer()
+                Button(action: clearCache, label: {
+                    VStack(alignment: .leading, content: {
+                        Text("Clear Cache")
+                            .foregroundStyle(Color.alertError)
+
+                        Text(
+                            """
+                            Clearing the cache will delete your saved user and server information\
+                             and immediately sign you out.
+                            """
+                        )
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    })
+                    .contentShape(Rectangle())
                 })
-                /// 隐藏当前行的分隔符.
-                .listRowSeparator(.hidden)
-            })
-
-            LanguagePicker()
+                .buttonStyle(PlainButtonStyle())
                 .settingsViewRow()
                 .clipShape(RoundedRectangle(cornerRadius: 13))
-                .listRowSeparator(.hidden)
-
-            Button(action: clearCache, label: {
-                VStack(alignment: .leading, content: {
-                    Text("Clear Cache")
-                        .foregroundStyle(Color.alertError)
-
-                    Text(
-                        """
-                        Clearing the cache will delete your saved user and server information\
-                         and immediately sign you out.
-                        """
-                    )
-                    .font(.footnote)
-                    .foregroundStyle(Color.secondary)
-                })
-                .contentShape(Rectangle())
             })
-            .buttonStyle(PlainButtonStyle())
-            .settingsViewRow()
-            .clipShape(RoundedRectangle(cornerRadius: 13))
-            .listRowSeparator(.hidden)
+            .padding(18)
         })
         .background(content: {
             SettingsWindowView()
