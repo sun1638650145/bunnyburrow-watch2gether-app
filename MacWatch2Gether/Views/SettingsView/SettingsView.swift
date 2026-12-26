@@ -30,20 +30,31 @@ struct SettingsView: View {
                 .listRowSeparator(.hidden)
             })
 
-            Section(content: {
-                LanguagePicker()
+            LanguagePicker()
+                .settingsViewRow()
+                .clipShape(RoundedRectangle(cornerRadius: 13))
+                .listRowSeparator(.hidden)
 
-                Button(action: clearCache, label: {
+            Button(action: clearCache, label: {
+                VStack(alignment: .leading, content: {
                     Text("Clear Cache")
                         .foregroundStyle(Color.alertError)
+
+                    Text(
+                        """
+                        Clearing the cache will delete your saved user and server information\
+                         and immediately sign you out.
+                        """
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(Color.secondary)
                 })
-            }, footer: {
-                Text(
-                    """
-                    Clearing the cache will delete your saved user and server information and immediately sign you out.
-                    """
-                )
+                .contentShape(Rectangle())
             })
+            .buttonStyle(PlainButtonStyle())
+            .settingsViewRow()
+            .clipShape(RoundedRectangle(cornerRadius: 13))
+            .listRowSeparator(.hidden)
         })
         .background(content: {
             SettingsWindowView()
