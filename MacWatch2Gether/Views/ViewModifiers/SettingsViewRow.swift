@@ -9,11 +9,9 @@
 
 import SwiftUI
 
-/// `SettingsViewRow`是`SettingsView`中使用的行视图.
-struct SettingsViewRow<Content: View>: View {
-    @ViewBuilder var content: Content
-
-    var body: some View {
+/// `SettingsViewRow`是用于设置`SettingsView`中行视图的视图修饰符.
+struct SettingsViewRow: ViewModifier {
+    func body(content: Content) -> some View {
         HStack {
             content
 
@@ -25,7 +23,6 @@ struct SettingsViewRow<Content: View>: View {
 }
 
 #Preview {
-    SettingsViewRow(content: {
-        Text("Hello, World!")
-    })
+    Text("Hello, World!")
+        .modifier(SettingsViewRow())
 }

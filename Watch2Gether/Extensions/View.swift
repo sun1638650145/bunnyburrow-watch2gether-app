@@ -131,4 +131,13 @@ extension View {
     func rightToLeftSlide(duration: Double = 10.0, isPaused: Binding<Bool> = .constant(false)) -> some View {
         self.modifier(RightToLeftSlide(duration: duration, isPaused: isPaused))
     }
+
+    /// 为`SettingsView`中的行添加样式.
+    ///
+    /// - Returns: 应用`settingsViewRow`样式后的视图.
+    #if os(macOS)
+    func settingsViewRow() -> some View {
+        self.modifier(SettingsViewRow())
+    }
+    #endif
 }
