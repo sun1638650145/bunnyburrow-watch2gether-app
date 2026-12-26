@@ -132,7 +132,7 @@ extension View {
         self.modifier(RightToLeftSlide(duration: duration, isPaused: isPaused))
     }
 
-    /// 为`SettingsView`中的行添加样式.
+    /// 为`SettingsView`中的行添加样式(只适用于`macOS`平台).
     ///
     /// - Returns: 应用`settingsViewRow`样式后的视图.
     #if os(macOS)
